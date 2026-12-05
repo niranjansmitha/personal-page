@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Tiny Something For You ❤️</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+        radial-gradient(circle at top left,#ffd7e7 0%,transparent 40%),
+        radial-gradient(circle at bottom right,#ffe8f2 0%,transparent 40%),
+        linear-gradient(135deg,#fff4f7,#ffeaf1);
+}
+
+.card{
+    width:100%;
+    max-width:650px;
+
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(12px);
+
+    border-radius:30px;
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 40px rgba(255,105,180,.15);
+
+    animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h2{
+    font-size:2rem;
+    color:#ff4f87;
+    margin-bottom:30px;
+    line-height:1.4;
+}
+
+button{
+    padding:14px 30px;
+    margin:10px;
+
+    border:none;
+    border-radius:999px;
+
+    cursor:pointer;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.yes{
+    background:linear-gradient(
+    135deg,
+    #ff5e94,
+    #ff7bac
+    );
+    color:white;
+}
+
+.no{
+    background:white;
+    border:2px solid #ffd0df;
+    color:#555;
+}
+
+.next-btn{
+    background:#ff5e94;
+    color:white;
+    margin-top:18px;
+}
+
+textarea{
+    width:100%;
+    min-height:140px;
+
+    margin-top:20px;
+    padding:18px;
+
+    border-radius:18px;
+    border:2px solid #ffd9e5;
+
+    outline:none;
+    resize:none;
+
+    font-size:15px;
+}
+
+textarea:focus{
+    border-color:#ff7cab;
+}
+
+.hidden{
+    display:none;
+}
+
+.message{
+    color:#ff4f87;
+    font-size:1.6rem;
+    line-height:1.8;
+}
+
+.thanks{
+    color:#ff4f87;
+    font-size:2rem;
+}
+
+.subtitle{
+    margin-top:15px;
+    color:#666;
+}
+.intro{
+    margin-bottom:30px;
+}
+
+.intro h1{
+    color:#ff4f87;
+    font-size:2.8rem;
+    margin-bottom:12px;
+}
+
+.intro p{
+    color:#666;
+    font-size:1.05rem;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Q1 -->
+    <div id="q1">
+
+        <div class="intro">
+            <h1>Hey Sandy ❤️</h1>
+
+            <p>
+                I made this page because പ്രത്യേകിച്ച് ഒന്നും ഇല്ല,
+                വെർതെ 😊
+            </p>
+        </div>
+
+        <h2>
+        Would you like to tell me what's on your mind? ❤️
+        </h2>
+
+        <button class="yes" onclick="answerQ1('Yes')">
+            Yes
+        </button>
+
+        <button class="no" onclick="answerQ1('No')">
+            No
+        </button>
+
+        <div id="q1TextContainer" class="hidden">
+
+            <textarea
+                id="q1Text"
+                placeholder="Type whatever you'd like me to know..."
+            ></textarea>
+
+            <button
+                class="next-btn"
+                onclick="goToQ2()">
+                Next ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Q2 -->
+    <div id="q2" class="hidden">
+
+        <h2>
+            Do you know what's special about today? ❤️
+        </h2>
+
+        <button class="yes" onclick="answerQ2('Yes')">
+            Yes
+        </button>
+
+        <button class="no" onclick="answerQ2('No')">
+            No
+        </button>
+
+        <div id="q2TextContainer" class="hidden">
+
+            <textarea
+                id="q2Text"
+                placeholder="Tell me what you think it is..."
+            ></textarea>
+
+            <button
+                class="next-btn"
+                onclick="submitResponses()">
+                Finish ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Monthversary Reveal -->
+    <div id="monthversary" class="hidden">
+
+        <div class="message">
+            🌸 Too bad you didn't know... 🌸
+            <br><br>
+            It's our monthversary ❤️
+        </div>
+
+        <button
+            class="yes"
+            onclick="submitResponses()">
+            Continue ❤️
+        </button>
+
+    </div>
+
+    <!-- Thank You -->
+    <div id="thankyou" class="hidden">
+
+        <div class="thanks">
+            സന്തോഷം 
+        </div>
+
+        <p class="subtitle">
+            നന്ദി ഉണ്ട് 
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const responses = {
+    q1_choice: "",
+    q1_text: "",
+    q2_choice: "",
+    q2_text: "",
+    submitted_at: ""
+};
+
+function answerQ1(choice){
+
+    responses.q1_choice = choice;
+
+    if(choice === "Yes"){
+        document
+            .getElementById("q1TextContainer")
+            .classList
+            .remove("hidden");
+    }
+    else{
+        goToQ2();
+    }
+}
+
+function goToQ2(){
+
+    if(responses.q1_choice === "Yes"){
+        responses.q1_text =
+            document.getElementById("q1Text").value;
+    }
+
+    document.getElementById("q1").classList.add("hidden");
+    document.getElementById("q2").classList.remove("hidden");
+}
+
+function answerQ2(choice){
+
+    responses.q2_choice = choice;
+
+    if(choice === "Yes"){
+
+        document
+            .getElementById("q2TextContainer")
+            .classList
+            .remove("hidden");
+
+    }else{
+
+        document.getElementById("q2").classList.add("hidden");
+
+        document
+            .getElementById("monthversary")
+            .classList
+            .remove("hidden");
+    }
+}
+
+async function submitResponses(){
+
+    if(responses.q2_choice === "Yes"){
+        responses.q2_text =
+            document.getElementById("q2Text").value;
+    }
+
+    responses.submitted_at =
+        new Date().toLocaleString();
+
+    const formData = new FormData();
+
+    formData.append("q1_choice", responses.q1_choice);
+    formData.append("q1_text", responses.q1_text);
+
+    formData.append("q2_choice", responses.q2_choice);
+    formData.append("q2_text", responses.q2_text);
+
+    formData.append(
+        "submitted_at",
+        responses.submitted_at
+    );
+
+    try{
+
+        await fetch(
+            "https://formspree.io/f/myejyzoo",
+            {
+                method:"POST",
+                body:formData,
+                headers:{
+                    Accept:"application/json"
+                }
+            }
+        );
+
+        document.getElementById("q2").classList.add("hidden");
+        document.getElementById("monthversary").classList.add("hidden");
+
+        document
+            .getElementById("thankyou")
+            .classList
+            .remove("hidden");
+
+    }
+    catch(err){
+
+        alert(
+            "Something went wrong. Please try again."
+        );
+
+    }
+}
+</script>
+
+</body>
+</html>
